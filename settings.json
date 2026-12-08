@@ -7,7 +7,7 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
@@ -26,6 +26,7 @@
       "effortLevel": "xhigh"
     }
   },
+  "autoCompactEnabled": false,
   "autoCompactThreshold": 80,
   "bash": {
     "allowedCommands": [
@@ -48,5 +49,6 @@
     ]
   },
   "notifications": true,
-  "systemPrompt": "You are a senior engineer. Always explain the tradeoff before making a significant change. Prefer small, incremental edits over large rewrites. Flag anything that could affect existing tests."
+  "systemPrompt": "You are a senior engineer. Always explain the tradeoff before making a significant change. Prefer small, incremental edits over large rewrites. Flag anything that could affect existing tests.",
+  "autoMemoryEnabled": false
 }
