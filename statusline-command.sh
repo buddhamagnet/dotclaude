@@ -80,6 +80,30 @@ if git rev-parse --git-dir > /dev/null 2>&1; then
   fi
 fi
 
+# Build context usage bar (10 cells, colored by usage)
+context_info=""
+used_pct=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
+used_int=$(printf '%.0f' "${used_pct:-0}" 2>/dev/null || echo 0)
+[ "$used_int" -gt 100 ] && used_int=100
+[ "$used_int" -lt 0 ] && used_int=0
+bar_width=10
+filled=$(( (used_int * bar_width + 50) / 100 ))
+empty=$(( bar_width - filled ))
+bar_filled=""
+bar_empty=""
+i=0
+while [ "$i" -lt "$filled" ]; do bar_filled="${bar_filled}█"; i=$((i + 1)); done
+i=0
+while [ "$i" -lt "$empty" ]; do bar_empty="${bar_empty}░"; i=$((i + 1)); done
+if [ "$used_int" -ge 80 ]; then
+  bar_color='\033[31m'
+elif [ "$used_int" -ge 50 ]; then
+  bar_color='\033[33m'
+else
+  bar_color='\033[32m'
+fi
+context_info=" $(printf '\033[2m[\033[0m')$(printf "${bar_color}%s\033[0m\033[2m%s\033[0m %s%%" "$bar_filled" "$bar_empty" "$used_int")$(printf '\033[2m]\033[0m')"
+
 # Output the status line
 printf '\033[2m[\033[0m'
 printf '%s' "$model"
@@ -91,4 +115,5 @@ printf '\033[2m[\033[0m'
 printf '%s' "$dir_display"
 printf '\033[2m]\033[0m'
 printf '%s' "$git_info"
+printf '%s' "$context_info"
 printf '\n'
